@@ -1,27 +1,16 @@
-<script lang="ts">
+<script>
   import '../app.css';
-  import { page } from '$app/stores';
-
-  let { children } = $props();
-
-  // Get current path for breadcrumb
-  let currentPath = $derived($page.url.pathname);
-  let categoryName = $derived(
-    currentPath !== '/' ? decodeURIComponent(currentPath.slice(1)) : ''
-  );
 </script>
 
-<header>
-  <a href="/" class="logo">SC</a>
-  <nav>
-    <a href="/">SC-200</a>
-    {#if categoryName}
-      <span>/</span>
-      <span>{categoryName}</span>
-    {/if}
-  </nav>
-</header>
+<div class="container">
+  <slot />
+</div>
 
-<main class="container">
-  {@render children()}
-</main>
+<footer>
+  <p>
+    SC-200 Study Guide | Created by <a href="https://yomalpraveen.com" target="_blank">Yomal Praveen</a>
+  </p>
+  <p style="margin-top: 0.5rem;">
+    Microsoft Security Operations Analyst Certification Exam Preparation
+  </p>
+</footer>
