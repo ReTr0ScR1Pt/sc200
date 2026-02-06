@@ -18,6 +18,7 @@
     answer: string;
     explanation: string;
     category: string;
+    images?: string[];
   }
 
   // Get category from load function data
@@ -37,7 +38,6 @@
   let mounted = false;
 
   onMount(() => {
-    // Load progress from localStorage
     const saved = localStorage.getItem(`sc200-progress-${categorySlug}`);
     if (saved) {
       try {
@@ -95,7 +95,6 @@
     }
   }
 
-  // Computed values
   $: progress = questions.length > 0
     ? Math.round((completedQuestions.size / questions.length) * 100)
     : 0;
@@ -166,6 +165,14 @@
       </div>
 
       <p class="question-text">{question.question}</p>
+
+      {#if question.images && question.images.length > 0}
+        <div class="question-images">
+          {#each question.images as img}
+            <img src={img} alt="Exhibit for Question {i + 1}" class="exhibit-image" loading="lazy" />
+          {/each}
+        </div>
+      {/if}
 
       {#if question.options.length > 0}
         <div class="options">
