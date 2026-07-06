@@ -65,6 +65,31 @@
       "answer": "C",
       "explanation": " This detection considers past activity locations to determine new and infrequent locations. The anomaly detection engine stores information about previous locations used by users in the organization. An alert is triggered when an activity occurs from a location that wasn't recently or never visited by any user in the organization. \nReference: \nhttps://docs.microsoft.com/en-us/cloud-app-security/anomaly-detection-policy",
       "category": "Mitigate threats using Microsoft 365 Defender"
+    },
+    {
+      "id": 3,
+      "question": "You have a Microsoft 365 subscription that uses Microsoft Defender for Office 365. You have Microsoft SharePoint Online sites that contain sensitive documents. The documents contain customer account numbers that each consists of 32 alphanumeric characters. You need to create a data loss prevention (DLP) policy to protect the sensitive documents. What should you use to detect which documents are sensitive?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "SharePoint search"
+        },
+        {
+          "letter": "B",
+          "text": "a hunting query in Microsoft 365 Defender"
+        },
+        {
+          "letter": "C",
+          "text": "Azure Information Protection"
+        },
+        {
+          "letter": "D",
+          "text": "RegEx pattern matching"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Azure Information Protection can scan and classify documents in SharePoint Online, applying sensitivity labels that a DLP policy can then use to protect the sensitive documents.\nReference:\nhttps://docs.microsoft.com/en-us/azure/information-protection/what-is-information-protection",
+      "category": "Mitigate threats using Microsoft 365 Defender"
     }
   ]
 }
